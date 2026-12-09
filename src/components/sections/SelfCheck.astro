@@ -33,7 +33,7 @@ const priorityBadge: Record<string, string> = {
         <li class="text-sm border-b border-gray-800/50 last:border-0 pb-3 last:pb-0">
           <div class="flex items-start justify-between gap-2 mb-1">
             <p class="font-medium flex-1 min-w-0">{p.title}</p>
-            <span class={`text-xs shrink-0 px-1.5 py-0.5 rounded border ${priorityBadge[p.priority] || priorityBadge.low}`}>
+            <span class={`text-xs shrink-0 px-1.5 py-0.5 rounded-sm border ${priorityBadge[p.priority] || priorityBadge.low}`}>
               {p.priority}{p.effort_hours ? ` · ${p.effort_hours}h` : ''}
             </span>
           </div>
@@ -44,21 +44,21 @@ const priorityBadge: Record<string, string> = {
             <form method="POST" action="/api/proposals/state" class="inline">
               <input type="hidden" name="id" value={p.id} />
               <input type="hidden" name="status" value="accepted" />
-              <button type="submit" class="text-xs px-2 py-0.5 rounded border bg-green-950/40 text-green-400 border-green-800/40 hover:bg-green-900/60 transition-colors">
+              <button type="submit" class="text-xs px-2 py-0.5 rounded-sm border bg-green-950/40 text-green-400 border-green-800/40 hover:bg-green-900/60 transition-colors">
                 Accept
               </button>
             </form>
             <form method="POST" action="/api/proposals/state" class="inline">
               <input type="hidden" name="id" value={p.id} />
               <input type="hidden" name="status" value="deferred" />
-              <button type="submit" class="text-xs px-2 py-0.5 rounded border bg-yellow-950/40 text-yellow-500 border-yellow-800/40 hover:bg-yellow-900/60 transition-colors">
+              <button type="submit" class="text-xs px-2 py-0.5 rounded-sm border bg-yellow-950/40 text-yellow-500 border-yellow-800/40 hover:bg-yellow-900/60 transition-colors">
                 Defer
               </button>
             </form>
             <form method="POST" action="/api/proposals/state" class="inline">
               <input type="hidden" name="id" value={p.id} />
               <input type="hidden" name="status" value="rejected" />
-              <button type="submit" class="text-xs px-2 py-0.5 rounded border bg-red-950/40 text-red-400 border-red-800/40 hover:bg-red-900/60 transition-colors">
+              <button type="submit" class="text-xs px-2 py-0.5 rounded-sm border bg-red-950/40 text-red-400 border-red-800/40 hover:bg-red-900/60 transition-colors">
                 Reject
               </button>
             </form>

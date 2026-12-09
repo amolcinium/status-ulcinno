@@ -1,3 +1,89 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* ui-v1.css (UI standard v1) je bio <link> PRIJE Tailwinda, van slojeva: u v3 su ga preflight i
+   utility klase pobjeđivali redoslijedom. U v4 je Tailwind u @layer, pa bi nesloženi ui-v1 pobijedio
+   SVE utility klase. Zato ide u svoj sloj, ispod base (preflight) — isti poredak kao v3. */
+@layer theme, ui-v1, base, components, utilities;
+@import url('/ui-v1.css') layer(ui-v1);
+@import 'tailwindcss';
+
+/* Boje iz UI standarda v1 (public/ui-v1.css) — prevod tailwind.config.mjs (tok/mix/status).
+   inline: var() se razrješava na mjestu upotrebe, pa ista klasa prati svijetlu i tamnu temu.
+   Upgrade alat funkcijske boje nije prenio (09.12.2026), pa su ručno prevedene. */
+@theme inline {
+  --color-bg-base: var(--bg);
+  --color-bg-card: var(--surface);
+  --color-bg-border: var(--border);
+  --color-accent-green: var(--ok);
+  --color-accent-yellow: var(--warn);
+  --color-accent-red: var(--err);
+  --color-accent-blue: var(--info);
+  --color-gray-100: var(--text);
+  --color-gray-200: var(--text);
+  --color-gray-300: var(--text);
+  --color-gray-400: var(--text-muted);
+  --color-gray-500: var(--text-muted);
+  --color-gray-600: color-mix(in srgb, var(--text-muted) 80%, var(--bg));
+  --color-gray-700: color-mix(in srgb, var(--text-muted) 55%, var(--bg));
+  --color-gray-800: var(--border);
+  --color-gray-900: var(--surface-2);
+  --color-gray-950: var(--surface);
+  --color-white: var(--text);
+  --color-red-300: var(--err);
+  --color-red-400: var(--err);
+  --color-red-500: var(--err);
+  --color-red-600: var(--err);
+  --color-red-700: color-mix(in srgb, var(--err) 45%, transparent);
+  --color-red-800: color-mix(in srgb, var(--err) 35%, transparent);
+  --color-red-900: color-mix(in srgb, var(--err) 22%, transparent);
+  --color-red-950: var(--err-soft);
+  --color-green-300: var(--ok);
+  --color-green-400: var(--ok);
+  --color-green-500: var(--ok);
+  --color-green-600: var(--ok);
+  --color-green-700: color-mix(in srgb, var(--ok) 45%, transparent);
+  --color-green-800: color-mix(in srgb, var(--ok) 35%, transparent);
+  --color-green-900: color-mix(in srgb, var(--ok) 22%, transparent);
+  --color-green-950: var(--ok-soft);
+  --color-yellow-300: var(--warn);
+  --color-yellow-400: var(--warn);
+  --color-yellow-500: var(--warn);
+  --color-yellow-600: var(--warn);
+  --color-yellow-700: color-mix(in srgb, var(--warn) 45%, transparent);
+  --color-yellow-800: color-mix(in srgb, var(--warn) 35%, transparent);
+  --color-yellow-900: color-mix(in srgb, var(--warn) 22%, transparent);
+  --color-yellow-950: var(--warn-soft);
+  --color-blue-300: var(--info);
+  --color-blue-400: var(--info);
+  --color-blue-500: var(--info);
+  --color-blue-600: var(--info);
+  --color-blue-700: color-mix(in srgb, var(--info) 45%, transparent);
+  --color-blue-800: color-mix(in srgb, var(--info) 35%, transparent);
+  --color-blue-900: color-mix(in srgb, var(--info) 22%, transparent);
+  --color-blue-950: var(--info-soft);
+}
+
+@theme {
+  --default-ring-color: var(--accent);
+
+  --ring-offset-color: var(--bg);
+
+  --font-sans: var(--font);
+  --font-mono: var(--mono);
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--border);
+  }
+}

@@ -56,7 +56,7 @@ function versionBadge(current: string, latest: string | null) {
             <span class="font-medium flex-1 min-w-0 truncate">{s.name}</span>
             <span class="font-mono text-xs text-gray-600">{s.current}</span>
             {badge && (
-              <span class={`text-xs px-1.5 py-0.5 rounded border shrink-0 ${isMajor ? 'text-red-400 border-red-800/40 bg-red-950/30' : 'text-yellow-400 border-yellow-800/40 bg-yellow-950/30'}`}>
+              <span class={`text-xs px-1.5 py-0.5 rounded-sm border shrink-0 ${isMajor ? 'text-red-400 border-red-800/40 bg-red-950/30' : 'text-yellow-400 border-yellow-800/40 bg-yellow-950/30'}`}>
                 →{badge}
               </span>
             )}
@@ -69,7 +69,7 @@ function versionBadge(current: string, latest: string | null) {
               <input type="hidden" name="cmd" value={s.upgrade} />
               <input type="hidden" name="from_ver" value={s.current} />
               <input type="hidden" name="to_ver" value={s.latest || ''} />
-              <button type="submit" class="text-xs px-2 py-0.5 rounded border bg-blue-950/40 text-blue-400 border-blue-800/40 hover:bg-blue-900/60 transition-colors">
+              <button type="submit" class="text-xs px-2 py-0.5 rounded-sm border bg-blue-950/40 text-blue-400 border-blue-800/40 hover:bg-blue-900/60 transition-colors">
                 Schedule upgrade →{s.latest}
               </button>
             </form>
