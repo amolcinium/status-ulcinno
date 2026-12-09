@@ -4,6 +4,11 @@ updates:
   - package-ecosystem: npm
     directories:
       - "/"
+    # TS 7 (Go kompajler) se drži: nema tsserver ni JS API; @astrojs/check 0.9.12 i typescript-eslint
+    # traže TS ≤ 6.0 (mjereno 10.12.2026). Skinuti kad oba podrže 7.
+    ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
     schedule:
       interval: weekly
       day: saturday
